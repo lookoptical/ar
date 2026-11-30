@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval'; connect-src 'self' data: blob:; img-src 'self' data: blob: https://lookoptical.kr https://*.lookoptical.kr https://*.lookoptical.co.kr; style-src 'self' 'unsafe-inline'; media-src 'self' blob: mediastream:; worker-src 'self' blob:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0b0b">
+<title>LOOKOPTICS 가상착용</title>
+<link rel="stylesheet" href="s.c82bcc47e8.css">
+<link rel="preload" href="v.2eaf08789f.js" as="script">
+<link rel="prefetch" href="fm/face_mesh.js">
+</head>
+<body>
+<div id="launch"><div class="lk-logo">LOOK OPTICS</div><div class="lk-spin"></div><p id="launchmsg">가상착용을 준비하고 있어요</p></div>
+<section id="product" class="screen">
+<div class="hero"><img id="pimg" alt="상품 이미지"></div>
+<div class="info">
+<div class="brand">LOOKOPTICS · 선글라스 <span style="float:right;opacity:.5" id="verbadge"></span></div>
+<div class="name" id="pname"></div>
+<div class="price" id="pprice"></div>
+<div class="spec">
+<div><small>렌즈폭</small><b id="s1"></b></div>
+<div><small>브릿지</small><b id="s2"></b></div>
+<div><small>다리길이</small><b id="s3"></b></div>
+</div>
+<div id="stylesWrap"><div style="font-size:13px;color:var(--ink2);margin-top:18px">스타일</div>
+<div id="styles" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px"></div></div>
+<div id="similarWrap" style="display:none"><div style="font-size:13px;color:var(--ink2);margin-top:18px">이 상품과 비슷한 상품</div>
+<div id="similar" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px"></div></div>
+<div class="store" id="storeinfo"></div>
+</div>
+<div class="cta">
+<button class="btn ghost" id="preview">3D 보기</button><button class="btn" id="tryon">착용해보기</button></div>
+<div class="homebar"><a id="phome" href="#">‹ 홈페이지로 돌아가기</a>
+</div>
+</section>
+<section id="ar" class="screen">
+<div id="stage">
+<video id="video" playsinline muted autoplay></video>
+<canvas id="gl"></canvas>
+<div id="flash"></div><button id="qualityBadge" type="button" aria-label="얼굴크기 다시선택">얼굴크기 다시선택</button>
+<div id="msg"><span>밝은 곳에서 정면을 봐주세요</span></div>
+<div class="topbar"><button id="arback" aria-label="닫기">×</button><a id="arhome" class="homepill" href="#">홈페이지로 돌아가기</a><button id="tune" aria-label="화면 설정">☷</button></div>
+<div id="simsheet" aria-label="비슷한 상품"><h3><span>비슷한 상품 · 바로 착용해보기</span><button id="simclose" aria-label="닫기">×</button></h3><div id="simlist"></div><div id="simnote">마음에 들면 상단 "이 상품 페이지로 돌아가기"로 해당 상품 페이지가 열립니다</div></div>
+</div>
+<div class="arbar">
+<span class="lbl" id="arname"></span><button class="simchip" id="simchip">비슷한 상품 <span id="simcount"></span></button>
+<button id="shutter" aria-label="촬영"></button>
+<button id="count" class="empty" aria-label="찍은 사진 보기"><b>0</b></button>
+</div>
+</section>
+<section id="gallery" class="screen">
+<div class="gtop"><button id="gback" aria-label="뒤로">‹ 뒤로</button><a id="ghome" class="homepill dark" href="#">홈페이지</a><h2>찍은 사진</h2><span id="gcount" style="color:var(--ink2);font-size:14px"></span></div>
+<div id="big"><img id="bigimg" alt="촬영한 착용 사진"></div>
+<div id="thumbs"></div>
+<div class="gbar">
+<button class="btn ghost" id="retake">다시 찍기</button>
+<button class="btn ghost" id="download">저장</button>
+<button class="btn" id="share">공유</button>
+</div>
+<div class="toast" id="toast"></div>
+</section>
+<div id="dbg" hidden></div>
+<div class="overlay" id="loading"><div class="spinner"></div><h3>준비 중</h3><p id="loadmsg">얼굴 인식 모델을 불러오는 중입니다</p></div>
+<div class="overlay" id="inapp"><h3>브라우저에서 열어주세요</h3><p id="inappmsg">앱 안의 브라우저에서는 카메라를 쓸 수 없습니다. 아래 버튼으로 기본 브라우저에서 열어주세요.</p><button class="btn" id="inappopen">브라우저로 열기</button><button class="btn ghost" id="copylink">링크 복사</button><button class="btn ghost" id="inappclose">그래도 계속</button></div>
+<div class="overlay" id="facesize"><h3>얼굴 크기를 골라주세요</h3><p>안경을 실제 크기로 맞추는 기준이에요. 언제든 바꿀 수 있어요.</p><div class="fsrow"><button class="fsbtn" data-fs="s"><b>작은편</b><small>140mm</small></button><button class="fsbtn" data-fs="m"><b>보통</b><small>145mm</small></button><button class="fsbtn" data-fs="l"><b>큰편</b><small>148mm</small></button></div></div>
+<div class="overlay" id="camerr"><h3>카메라를 열 수 없습니다</h3><p id="camerrmsg"></p><button class="btn ghost" id="camerrclose">돌아가기</button></div>
+<div id="settings" class="settings" aria-label="화면과 착용 설정">
+<h3>화면과 착용 설정</h3>
+<div class="row"><label for="studio">스튜디오 반사</label><input id="studio" type="range" min="0" max="150" value="75"><output id="studioOut">75</output></div>
+<div class="row"><label for="beauty">피부결·잡티</label><input id="beauty" type="range" min="0" max="100" value="45"><output id="beautyOut">45</output></div>
+<div class="row"><label for="tone">얼굴톤</label><input id="tone" type="range" min="0" max="100" value="35"><output id="toneOut">35</output></div>
+<div class="row"><label for="shadow">밀착 그림자</label><input id="shadow" type="range" min="0" max="100" value="35"><output id="shadowOut">35</output></div>
+<p>얼굴 윤곽을 유지하며 피부결과 톤을 보정합니다. 제품 색은 별도로 처리합니다.</p>
+<div class="smallbtns"><button id="originalLook">보정 끄기</button><button id="resetLook">기본값</button></div>
+<details><summary>표현 세부 설정</summary>
+<div class="row"><label for="fov">카메라 화각(장변)</label><input id="fov" type="range" min="55" max="85" value="70"><output id="fovOut">70</output></div>
+<div class="row"><label for="cameraMatch">카메라 질감 매칭</label><input id="cameraMatch" type="range" min="0" max="100" value="18"><output id="cameraMatchOut">18</output></div>
+<div class="row"><label for="edgeSoftness">윤곽 부드러움</label><input id="edgeSoftness" type="range" min="0" max="100" value="25"><output id="edgeSoftnessOut">25</output></div>
+<div class="row"><label for="lookFilter">촬영 룩 필터</label><input id="lookFilter" type="range" min="0" max="100" value="0"><output id="lookFilterOut">0</output></div>
+<label><input id="templeFade" type="checkbox" checked> 템플 끝 자연스럽게 숨김</label><br>
+<label><input id="farTemple" type="checkbox" checked> 반대쪽 템플 보조 숨김</label>
+<div class="row"><label for="padMode">노즈패드</label><select id="padMode"><option value="3d">3D 부품</option><option value="photo">사진 표현 비교</option></select></div></details>
+<hr><div id="fitControls">
+<label for="pd" style="font-size:12px">알고 있는 양안 PD (동공 간 거리, mm)</label>
+<div class="row"><input id="pd" type="number" min="45" max="80" step="0.5" placeholder="예: 63"></div>
+<button id="calibrate" class="wide">정면에서 크기 보정</button>
+<p id="calStatus" role="status">PD를 모르면 기본 스타일 체험으로 이용하세요.</p>
+<p>렌즈를 벗고 정면의 카메라를 바라보세요. 추정 보정이며, 실측 검사나 착용감 판정을 대체하지 않습니다.</p>
+<button id="clearCal">크기 보정 해제</button>
+<div class="row"><label for="heightAdjust">착용 높이</label><input id="heightAdjust" type="range" min="-8" max="8" step="0.5" value="0"><output id="heightAdjustOut">0</output></div>
+<div class="row"><label for="depthAdjust">앞뒤 위치</label><input id="depthAdjust" type="range" min="-6" max="6" step="0.5" value="0"><output id="depthAdjustOut">0</output></div>
+</div>
+<details id="materialTools"><summary>제품 재질 확인 · 미리보기</summary><p>미리보기 전용입니다. 색상 변경은 실제 판매 색상과 다를 수 있습니다.</p>
+<div class="row"><label for="part">부위</label><select id="part"><option value="acetate">프레임</option><option value="metal">메탈 부품</option><option value="lens">렌즈</option></select></div>
+<div class="row"><label for="materialColor">기본색</label><input id="materialColor" type="color" value="#1f1f20"></div>
+<div class="row"><label for="roughness">표면 거칠기</label><input id="roughness" type="range" min="2" max="80" value="20"><output id="roughnessOut">20</output></div>
+<button id="resetMaterial">제품 재질 복원</button></details>
+<p id="perfStatus" aria-live="off"></p>
+</div>
+<script src="v.2eaf08789f.js"></script>
+<script src="a.c4c49e9bdf.js"></script>
+</body>
+</html>

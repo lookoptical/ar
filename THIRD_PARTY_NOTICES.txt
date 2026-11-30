@@ -1,0 +1,2 @@
+MediaPipe Face Mesh 0.4.1633559619 — Copyright Google LLC — Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+three.js r128 — MIT License
